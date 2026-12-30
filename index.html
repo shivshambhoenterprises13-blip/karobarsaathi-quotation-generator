@@ -238,7 +238,8 @@
         taxRows+
         "<tr class='grand'><td>Grand Total</td><td class='num'>"+money(total)+"</td></tr>"+
       '</tbody></table>'+
-      '<div class="pv-note">This is a quotation/estimate only and not a tax invoice. Prices are subject to change. Valid for 15 days. / यह केवल कोटेशन/एस्टिमेट है, टैक्स इनवॉइस नहीं।</div>';
+      '<div class="pv-note">This is a quotation/estimate only and not a tax invoice. Prices are subject to change. Valid for 15 days. / यह केवल कोटेशन/एस्टिमेट है, टैक्स इनवॉइस नहीं।</div>'+
+      '<div style="margin-top:18px;padding-top:10px;border-top:1px solid #dbe4f0;font-size:.75rem;color:#176B78;text-align:center;">Created with <a href="https://karobarsaathi.co.in/" style="color:#176B78;" rel="noopener">KarobarSaathi</a> — Free Business Tools · <a href="https://karobarsaathi.co.in/" style="color:#176B78;" rel="noopener">www.karobarsaathi.co.in</a></div>';
 
     $("previewCard").scrollIntoView({behavior:"smooth",block:"nearest"});
   }
@@ -251,5 +252,13 @@
   addItemRow("",1,"");
 })();
 </script>
+<footer class="ks-footer" style="margin-top:1.5rem;padding:.9rem 1.1rem;background:#F5F8FC;border:1px solid #dbe4f0;border-radius:12px;font-family:system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;">
+<p style="margin:0 0 .3rem;font-size:.85rem;color:#334155;"><strong style="color:#176B78;">KarobarSaathi</strong> — free business tools for Indian SMEs.</p>
+<p style="margin:0;font-size:.8rem;line-height:1.6;">
+<a href="https://karobarsaathi.co.in/" style="color:#176B78;text-decoration:none;font-weight:600;" rel="noopener">karobarsaathi.co.in</a>
+&nbsp;·&nbsp;<a href="https://karobarsaathi.co.in/tools" style="color:#176B78;" rel="noopener">Explore All Free Tools</a>
+&nbsp;·&nbsp;<a href="https://karobarsaathi.co.in/tools" style="color:#176B78;" rel="noopener">More Business Tools by KarobarSaathi</a>
+</p></footer>
+<div id="ksPrintFoot" style="display:none"></div>
 </body>
 </html>

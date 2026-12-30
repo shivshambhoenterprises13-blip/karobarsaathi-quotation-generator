@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KarobarSaathi — Quotation / Estimate Generator | कोटेशन जनरेटर</title>
+<style>
+  :root{
+    --accent:#4f46e5; --accent-dark:#4338ca; --bg:#f4f5fb;
+    --card:#ffffff; --text:#1f2430; --muted:#5b6272; --line:#e4e6f0;
+    --ok:#15803d; --danger:#b91c1c;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari",sans-serif;
+       background:var(--bg);color:var(--text);line-height:1.5;padding:16px}
+  .wrap{max-width:860px;margin:0 auto}
+  header{text-align:center;margin:18px 0 22px}
+  header h1{font-size:1.45rem;color:var(--accent-dark)}
+  header p{color:var(--muted);font-size:.9rem;margin-top:4px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;
+        padding:18px;margin-bottom:16px;box-shadow:0 1px 3px rgba(30,30,80,.06)}
+  .card h2{font-size:1.05rem;margin-bottom:14px;color:var(--accent-dark)}
+  label{display:block;font-size:.82rem;font-weight:600;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=number],select,textarea{
+    width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:9px;
+    font-size:1rem;background:#fff;color:var(--text);font-family:inherit}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+  .err{color:var(--danger);font-size:.78rem;margin-top:3px;min-height:1em}
+  .grid2{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:560px){.grid2{grid-template-columns:1fr 1fr}}
+  button{background:var(--accent);color:#fff;border:0;border-radius:10px;
+         padding:12px 20px;font-size:1rem;font-weight:600;cursor:pointer}
+  button:hover{background:var(--accent-dark)}
+  button.ghost{background:#eef0fb;color:var(--accent-dark)}
+  button.danger{background:#fee2e2;color:var(--danger);padding:6px 12px;font-size:.85rem}
+  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  th,td{padding:8px 6px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+  .item-row td{vertical-align:top}
+  .item-row input{padding:8px}
+  .hidden{display:none}
+  /* Preview / print area */
+  #preview{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px}
+  #preview h2{color:var(--accent-dark);font-size:1.2rem;letter-spacing:.04em;border-bottom:3px solid var(--accent);padding-bottom:10px;margin-bottom:14px}
+  .pv-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+  .pv-cols{display:grid;grid-template-columns:1fr;gap:14px;margin-bottom:14px}
+  @media(min-width:600px){.pv-cols{grid-template-columns:1fr 1fr}}
+  .pv-box{border:1px solid var(--line);border-radius:10px;padding:12px;font-size:.88rem}
+  .pv-box b{display:block;color:var(--text);margin-bottom:4px;font-size:.78rem;text-transform:uppercase;letter-spacing:.03em}
+  .totals{margin-left:auto;width:100%;max-width:320px;font-size:.92rem}
+  .totals td{padding:6px 8px}
+  .totals .grand td{font-weight:700;font-size:1.05rem;color:var(--accent-dark);border-top:2px solid var(--accent)}
+  .pv-note{font-size:.78rem;color:var(--muted);margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
+  @media print{
+    body{background:#fff;padding:0}
+    .no-print{display:none !important}
+    #preview{border:0;border-radius:0;padding:0}
+    .card{box-shadow:none}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="no-print">
+    <h1>Quotation / Estimate Generator</h1>
+    <p>कोटेशन / एस्टिमेट जनरेटर — GST estimate with print-friendly output</p>
+  </header>
+
+  <!-- INPUTS -->
+  <div class="card no-print">
+    <h2>Your business / आपका व्यवसाय</h2>
+    <div class="grid2">
+      <div><label>Business name / व्यवसाय का नाम *</label>
+        <input type="text" id="bizName" placeholder="e.g. Sharma General Store"></div>
+      <div><label>Phone / WhatsApp (optional)</label>
+        <input type="text" id="bizPhone" placeholder="+91 ..."></div>
+    </div>
+    <div style="margin-top:12px"><label>Address / पता (optional)</label>
+      <textarea id="bizAddr" rows="2" placeholder="Shop no., street, city"></textarea></div>
+  </div>
+
+  <div class="card no-print">
+    <h2>Client / ग्राहक</h2>
+    <div class="grid2">
+      <div><label>Client name / ग्राहक का नाम *</label>
+        <input type="text" id="clientName" placeholder="e.g. Ramesh Traders"></div>
+      <div><label>GSTIN of client (optional)</label>
+        <input type="text" id="clientGstin" placeholder="22AAAAA0000A1Z5"></div>
+    </div>
+    <div class="grid2" style="margin-top:12px">
+      <div><label>GST rate / GST दर</label>
+        <select id="gstRate">
+          <option value="0">0% (exempt)</option>
+          <option value="5">5%</option>
+          <option value="12">12%</option>
+          <option value="18" selected>18%</option>
+          <option value="28">28%</option>
+        </select></div>
+      <div><label>GST type / GST प्रकार</label>
+        <select id="gstType">
+          <option value="cgst_sgst" selected>CGST + SGST (intra-state)</option>
+          <option value="igst">IGST (inter-state)</option>
+        </select></div>
+    </div>
+  </div>
+
+  <div class="card no-print">
+    <h2>Items / items विवरण</h2>
+    <div class="scroll-x" style="overflow-x:auto">
+      <table>
+        <thead><tr>
+          <th style="min-width:180px">Description / विवरण</th>
+          <th style="width:80px" class="num">Qty / मात्रा</th>
+          <th style="width:110px" class="num">Rate (₹)</th>
+          <th style="width:90px" class="num">Amount (₹)</th>
+          <th style="width:60px"></th>
+        </tr></thead>
+        <tbody id="itemRows"></tbody>
+      </table>
+    </div>
+    <div class="row-actions">
+      <button type="button" class="ghost" id="addItemBtn">+ Add item / आइटम जोड़ें</button>
+      <button type="button" id="genBtn">Generate quotation / कोटेशन बनाएं</button>
+      <button type="button" class="ghost" id="printBtn">🖨 Print / प्रिंट</button>
+    </div>
+  </div>
+
+  <!-- PREVIEW -->
+  <div class="card" id="previewCard">
+    <h2 class="no-print">Preview / पूर्वावलोकन</h2>
+    <div id="preview">
+      <p style="color:var(--muted);font-size:.9rem">Fill the details above and click “Generate quotation” to see the estimate. / ऊपर जानकारी भरें और कोटेशन बनाएं पर क्लिक करें।</p>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var itemIdx = 0;
+
+  function esc(s){
+    return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function money(n){ return "₹" + n.toLocaleString("en-IN",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function num(v){ var n=parseFloat(v); return isFinite(n)&&n>=0?n:NaN; }
+
+  function addItemRow(desc,qty,rate){
+    var tr = document.createElement("tr");
+    tr.className = "item-row";
+    tr.innerHTML =
+      '<td><input type="text" class="it-desc" placeholder="Item / सेवा" value="'+esc(desc||"")+'"></td>'+
+      '<td><input type="number" class="it-qty" min="0" step="any" value="'+esc(qty==null?1:qty)+'"></td>'+
+      '<td><input type="number" class="it-rate" min="0" step="any" value="'+esc(rate==null?"":rate)+'"></td>'+
+      '<td class="num it-amt">—</td>'+
+      '<td><button type="button" class="danger it-del" title="Remove">✕</button></td>';
+    $("itemRows").appendChild(tr);
+    tr.querySelector(".it-del").addEventListener("click", function(){ tr.remove(); liveCalc(); });
+    tr.querySelectorAll("input").forEach(function(inp){
+      inp.addEventListener("input", liveCalc);
+      inp.addEventListener("keydown", function(e){ if(e.key==="Enter") generate(); });
+    });
+    liveCalc();
+  }
+
+  function liveCalc(){
+    document.querySelectorAll("#itemRows tr").forEach(function(tr){
+      var q = num(tr.querySelector(".it-qty").value)||0;
+      var r = num(tr.querySelector(".it-rate").value)||0;
+      tr.querySelector(".it-amt").textContent = money(q*r);
+    });
+  }
+
+  function generate(){
+    var biz = $("bizName").value.trim();
+    var client = $("clientName").value.trim();
+    var err = "";
+    if(!biz) err += "Business name is required. ";
+    if(!client) err += "Client name is required. ";
+    var gst = parseFloat($("gstRate").value);
+    var gtype = $("gstType").value;
+
+    var rows = document.querySelectorAll("#itemRows tr");
+    var items = [], sub = 0, bad = false;
+    rows.forEach(function(tr){
+      var desc = tr.querySelector(".it-desc").value.trim();
+      var q = num(tr.querySelector(".it-qty").value);
+      var r = num(tr.querySelector(".it-rate").value);
+      if(q===undefined||q===null||isNaN(q)||isNaN(r)||r<0){ bad=true; return; }
+      if(!desc && (q===0||r===0)) return; // skip fully empty rows
+      if(!desc) desc = "Item";
+      var amt = q*r;
+      items.push({desc:desc, qty:q, rate:r, amt:amt});
+      sub += amt;
+    });
+    if(bad) err += "Check qty/rate values (must be valid non-negative numbers). ";
+    if(items.length===0) err += "Add at least one item with a description. ";
+    if(err){ alert(err); return; }
+
+    var tax = sub * gst/100;
+    var total = sub + tax;
+    var today = new Date().toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"});
+    var taxLabel = gtype==="igst" ? "IGST @ "+gst+"%" : "CGST "+gst/2+"% + SGST "+gst/2+"%";
+
+    var itemHtml = items.map(function(it,i){
+      return "<tr><td>"+(i+1)+". "+esc(it.desc)+"</td>"+
+             "<td class='num'>"+it.qty+"</td>"+
+             "<td class='num'>"+money(it.rate)+"</td>"+
+             "<td class='num'>"+money(it.amt)+"</td></tr>";
+    }).join("");
+
+    var taxRows = gtype==="igst"
+      ? "<tr><td>IGST ("+gst+"%)</td><td class='num'>"+money(tax)+"</td></tr>"
+      : "<tr><td>CGST ("+gst/2+"%)</td><td class='num'>"+money(tax/2)+"</td></tr>"+
+        "<tr><td>SGST ("+gst/2+"%)</td><td class='num'>"+money(tax/2)+"</td></tr>";
+
+    $("preview").innerHTML =
+      '<h2>QUOTATION / ESTIMATE</h2>'+
+      '<div class="pv-meta"><span>Date: '+today+'</span><span>GST: '+esc(taxLabel)+'</span></div>'+
+      '<div class="pv-cols">'+
+        '<div class="pv-box"><b>From / व्यवसाय</b>'+esc(biz)+
+          ($("bizPhone").value.trim()?"<br>Ph: "+esc($("bizPhone").value.trim()):"")+
+          ($("bizAddr").value.trim()?"<br>"+esc($("bizAddr").value.trim()):"")+"</div>"+
+        '<div class="pv-box"><b>To / ग्राहक</b>'+esc(client)+
+          ($("clientGstin").value.trim()?"<br>GSTIN: "+esc($("clientGstin").value.trim()):"")+"</div>"+
+      '</div>'+
+      '<table><thead><tr><th>Description</th><th class="num">Qty</th><th class="num">Rate</th><th class="num">Amount</th></tr></thead>'+
+      '<tbody>'+itemHtml+'</tbody></table>'+
+      '<table class="totals"><tbody>'+
+        "<tr><td>Subtotal</td><td class='num'>"+money(sub)+"</td></tr>"+
+        taxRows+
+        "<tr class='grand'><td>Grand Total</td><td class='num'>"+money(total)+"</td></tr>"+
+      '</tbody></table>'+
+      '<div class="pv-note">This is a quotation/estimate only and not a tax invoice. Prices are subject to change. Valid for 15 days. / यह केवल कोटेशन/एस्टिमेट है, टैक्स इनवॉइस नहीं।</div>';
+
+    $("previewCard").scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+
+  $("addItemBtn").addEventListener("click", function(){ addItemRow("",1,""); });
+  $("genBtn").addEventListener("click", generate);
+  $("printBtn").addEventListener("click", function(){ generate(); setTimeout(function(){ window.print(); },50); });
+
+  addItemRow("",1,"");
+  addItemRow("",1,"");
+})();
+</script>
+</body>
+</html>

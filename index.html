@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<link rel="icon" href="data:,">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>KarobarSaathi — Quotation / Estimate Generator | कोटेशन जनरेटर</title>
@@ -189,10 +190,11 @@
     var items = [], sub = 0, bad = false;
     rows.forEach(function(tr){
       var desc = tr.querySelector(".it-desc").value.trim();
-      var q = num(tr.querySelector(".it-qty").value);
-      var r = num(tr.querySelector(".it-rate").value);
+      var qRaw = tr.querySelector(".it-qty").value.trim();
+      var rRaw = tr.querySelector(".it-rate").value.trim();
+      if(!desc && (qRaw===""||qRaw==="0") && (rRaw===""||rRaw==="0")) return; // skip fully empty rows
+      var q = num(qRaw), r = num(rRaw);
       if(q===undefined||q===null||isNaN(q)||isNaN(r)||r<0){ bad=true; return; }
-      if(!desc && (q===0||r===0)) return; // skip fully empty rows
       if(!desc) desc = "Item";
       var amt = q*r;
       items.push({desc:desc, qty:q, rate:r, amt:amt});
